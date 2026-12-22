@@ -30,6 +30,7 @@ Dieselbe wie die Web-Seite `wetter.html` (bleibt bestehen):
 | Live-Werte | MQTT `wetter/r9/<feld>` über `wss://mqtt.rosenweg4303.ch`, öffentlicher Lese-Benutzer `wetter-public` (nur `wetter/r9/#`, steht wie im Web-Code bewusst offen in `lib/quelle.dart`) | `RosenwegMqtt`, `EchtzeitAnzeige` |
 | Verlauf | `GET /api/wetter/r9/history?h=1…168` (öffentlich; Schnappschuss je Minute vom Ingest-Timer auf CT 105) | `Verlaufsdiagramm`, `Kleinverlauf`, `ZeitraumWahl` |
 | Sonne, Mond | gerechnet (SunCalc) für Kaiseraugst | `lib/sonne_mond.dart` |
+| Unwetterwarnungen | `GET /api/wetter/r9/warnungen` (öffentlich; MeteoSchweiz über MeteoAlarm, BAFU Hochwasser und Waldbrand), eigene Wahl `GET/PUT /api/me/wetter-warnungen`; Push über `RosenwegPush` (FCM, Rückfall eigene MQTT-Verbindung) weckt die Abfrage. Server: Website `docs/unwetter.md` | `lib/warnungen.dart`, `lib/warn_quelle.dart`, `lib/seiten/warnung.dart` |
 
 Die Station (ioBroker, weatherunderground) liefert seit August 2026 kaum Werte:
 Temperatur und Feuchte als Fehlerwert (−5572.8, −9999), Wind, Sonne, Regen
@@ -50,6 +51,7 @@ printf 'dependency_overrides:\n  rosenweg_basis:\n    path: ../rosenweg-basis\n'
 flutter pub get
 flutter run -d macos                       # oder linux, windows, ein Handy
 flutter run -d macos --dart-define=RW_ATTRAPPE=1   # ohne Server, mit Vorführdaten (lib/attrappe.dart)
+flutter run -d macos --dart-define=RW_ATTRAPPE=1 --dart-define=RW_WARNUNG=1   # dazu eine erfundene Unwetterwarnung
 flutter analyze && flutter test
 RW_FOTO=$HOME/Downloads flutter test test/bildschirmfoto_test.dart   # Bildschirmfotos
 ```
