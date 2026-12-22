@@ -46,6 +46,29 @@ erscheinen sie von selbst.
 Die App ist für alle Bewohner und Eigentümer; die Daten sind dieselben wie auf
 der öffentlichen Seite [rosenweg4303.ch/wetter](https://www.rosenweg4303.ch/wetter.html).
 
+## Unwetterwarnungen
+
+Amtliche Warnungen für den Rosenweg (Kaiseraugst) erscheinen oben auf
+**Jetzt** als farbiges Band (gelb Stufe 2, orange Stufe 3, rot Stufe 4/5).
+Quellen: MeteoSchweiz (über MeteoAlarm) für Sturm, Gewitter, Regen, Schnee,
+Hitze und Kälte, das BAFU für Hochwasser und Waldbrandgefahr.
+
+Antippen zeigt den Originaltext unverändert, die Quelle, die Ausgabezeit und
+einen Link zum Original (meteoalarm.org bzw. BAFU). Die Warnungen erreichen die
+App mit wenigen Minuten Verzug und ersetzen Alertswiss nicht.
+
+**Benachrichtigung** (unter Einstellungen → Unwetterwarnungen):
+
+- **ab Stufe** – Vorgabe Stufe 3 (erhebliche Gefahr); wählbar Stufe 1 bis 3.
+  Ab Stufe 4 kommt die Benachrichtigung immer.
+- **Gefahrenarten** – jede einzeln ein- oder ausschaltbar, Vorgabe alle ein.
+- **Nachtruhe** – Vorgabe aus. Eingeschaltet kommen in der gewählten Zeit keine
+  Benachrichtigungen bis Stufe 3; Stufe 4 und 5 kommen trotzdem.
+- Hört eine Warnung auf, kommt eine leise Entwarnung.
+
+Auf geteilten Telefonen, an den Stationen und im Browser zeigt die App die
+Warnungen nur an (keine Benachrichtigung, keine Einstellungen).
+
 ## Aktualisieren
 
 Die App meldet neue Fassungen selbst („Neue Fassung verfügbar“). Auf den

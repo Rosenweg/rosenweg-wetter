@@ -6,13 +6,18 @@ import 'package:rosenweg_basis/rosenweg_basis.dart';
 
 import '../quelle.dart';
 import '../sonne_mond.dart';
+import '../warn_quelle.dart';
 import '../wetter_daten.dart';
+import 'warnung.dart';
 
 /// „Jetzt“: Temperatur gross, darunter nur die Werte, die die Station gerade
 /// wirklich liefert, dann Sonne und Mond (gerechnet, gehen immer).
 class JetztSeite extends StatefulWidget {
-  const JetztSeite({super.key, required this.quelle, this.jetzt});
+  const JetztSeite({super.key, required this.quelle, this.warnungen, this.jetzt});
   final WetterQuelle quelle;
+
+  /// Amtliche Unwetterwarnungen (Warnband ganz oben); null = keine.
+  final WarnQuelle? warnungen;
 
   /// Uhr (Tests, Bildschirmfotos).
   final DateTime Function()? jetzt;
@@ -48,10 +53,11 @@ class _JetztSeiteState extends State<JetztSeite> {
           final q = widget.quelle;
           final l = q.lage;
           return RefreshIndicator(
-            onRefresh: q.auffrischen,
+            onRefresh: () => Future.wait([q.auffrischen(), if (widget.warnungen != null) widget.warnungen!.auffrischen()]),
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                if (widget.warnungen != null) WarnBand(quelle: widget.warnungen!),
                 _Kopf(lage: l, quelle: q, jetzt: _jetzt),
                 const SizedBox(height: 12),
                 if (q.wartet)

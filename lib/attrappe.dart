@@ -8,7 +8,13 @@ import 'package:rosenweg_basis/rosenweg_basis.dart';
 /// Server (--dart-define=RW_ATTRAPPE=1, dazu RW_AUSFALL=1 fuer den Zustand
 /// „Aussensensor liefert nichts“ wie seit August 2026).
 class Attrappe implements Transport {
-  Attrappe({this.ausfall = false, this.ersatz = false, DateTime? jetzt}) : jetzt = jetzt ?? DateTime.now();
+  Attrappe({this.ausfall = false, this.ersatz = false, this.warnung = attrappeWarnung, DateTime? jetzt}) : jetzt = jetzt ?? DateTime.now();
+
+  /// Eine erfundene Unwetterwarnung (Sturm, Stufe 3) im Warnband.
+  final bool warnung;
+
+  /// Eigene Wahl wie auf dem Server (`PUT /api/me/wetter-warnungen`).
+  Map<String, dynamic>? wahl;
 
   /// Die Station ist ausgefallen, die API liefert MeteoSchweiz-Ersatzwerte.
   final bool ersatz;
@@ -81,9 +87,52 @@ class Attrappe implements Transport {
             'sonnenschein_min': 10,
           },
         });
+      case 'GET /api/wetter/r9/warnungen':
+        return (status: 200, json: {
+          'aktiv': true,
+          'stand': jetzt.toUtc().toIso8601String(),
+          'warnungen': [if (warnung) vorfuehrWarnung()],
+          'hinweis': 'Amtliche Warnungen: MeteoSchweiz (über MeteoAlarm, www.meteoalarm.org) und BAFU. '
+              'Unverändert übernommen; Verzögerungen gegenüber meteoalarm.org sind möglich. Ersetzt Alertswiss nicht.',
+        });
+      case 'GET /api/me/wetter-warnungen':
+        return (status: 200, json: {
+          'wahl': wahl ?? {'ab_stufe': 3, 'arten': null, 'ruhe': false, 'ruhe_von': '22:00', 'ruhe_bis': '07:00'},
+          'gespeichert': wahl != null,
+          'aktiv': true,
+          'test': <Object>[],
+        });
+      case 'PUT /api/me/wetter-warnungen':
+        wahl = koerper is Map ? Map<String, dynamic>.from(koerper) : null;
+        return (status: 200, json: {'wahl': wahl, 'gespeichert': true});
     }
     return (status: 404, json: {'error': 'Nicht gefunden: $methode $pfad'});
   }
+
+  /// Erfundene Warnung im Aufbau der API (kein echter Text von MeteoSchweiz).
+  Map<String, dynamic> vorfuehrWarnung() => {
+        'id': 'meteoalarm:VORFUEHRUNG-1',
+        'quelle': 'meteoalarm',
+        'quelle_name': 'MeteoSchweiz (über MeteoAlarm)',
+        'herausgeber': 'MeteoSchweiz',
+        'art': 'sturm',
+        'stufe': 3,
+        'beginn': jetzt.subtract(const Duration(hours: 1)).toUtc().toIso8601String(),
+        'ende': jetzt.add(const Duration(hours: 9)).toUtc().toIso8601String(),
+        'ausgegeben': jetzt.subtract(const Duration(hours: 3)).toUtc().toIso8601String(),
+        'region': 'Region Basel (Vorführung)',
+        'texte': {
+          'de': {
+            'ereignis': 'Sturm',
+            'titel': 'Sturmböen (Vorführung)',
+            'beschreibung': 'Erfundener Text für die Vorführung: Böen zwischen 90 und 110 km/h.',
+            'empfehlung': 'Erfunden: Wälder meiden, lose Gegenstände sichern.',
+            'auswirkungen': '',
+          },
+        },
+        'url': null,
+        'link': 'https://meteoalarm.org/',
+      };
 
   /// Ein Punkt je 10 Minuten, wie die Spalten von wetter_history.
   List<Map<String, dynamic>> verlauf(int stunden) {
@@ -173,3 +222,6 @@ class Attrappe implements Transport {
 
 /// --dart-define=RW_AUSFALL=1: Attrappe im Zustand der echten Station.
 const attrappeAusfall = bool.fromEnvironment('RW_AUSFALL');
+
+/// --dart-define=RW_WARNUNG=1: Attrappe mit einer erfundenen Unwetterwarnung.
+const attrappeWarnung = bool.fromEnvironment('RW_WARNUNG');
