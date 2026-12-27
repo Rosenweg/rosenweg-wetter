@@ -40,7 +40,7 @@ class WarnEinstellungen extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.all(12),
                   child: Hinweis('Auf diesem Gerät zeigt die App amtliche Warnungen nur an (oben auf „Jetzt“). '
-                      'Meldungen bekommst du auf deinem eigenen Handy oder Computer mit Rosenweg Wetter.'),
+                      'Meldungen bekommen Sie auf Ihrem eigenen Handy oder Computer mit Rosenweg Wetter.'),
                 ),
               ],
             );
@@ -53,7 +53,7 @@ class WarnEinstellungen extends StatelessWidget {
               titel: 'Unwetterwarnungen',
               symbol: Icons.warning_amber_outlined,
               erklaerung: 'Amtliche Warnungen für Kaiseraugst von MeteoSchweiz (über MeteoAlarm) und vom BAFU. '
-                  'Die Wahl gilt auf allen deinen Geräten.',
+                  'Die Wahl gilt auf allen Ihren Geräten.',
               zeilen: [
                 EinstellungsAuswahl<int>(
                   key: const Key('wahl-stufe'),
@@ -114,7 +114,7 @@ class WarnEinstellungen extends StatelessWidget {
                   EinstellungsLink(
                     key: const Key('wahl-probe'),
                     titel: 'Probewarnung an mich senden',
-                    untertitel: 'Push «TEST» Stufe 3 nur an dich, 15 Minuten sichtbar.',
+                    untertitel: 'Push «TEST» Stufe 3 nur an Sie, 15 Minuten sichtbar.',
                     onTap: () async {
                       try {
                         await quelle.api.api.post('/api/me/wetter-warnungen/test', {'stufe': 3});
